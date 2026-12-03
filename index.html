@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXA Industrial - Dashboards</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; display: flex; flex-direction: column; height: 100vh; }
+    header { background-color: #1e293b; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    h1 { font-size: 1.2rem; font-weight: 600; }
+    .nav-buttons { display: flex; gap: 10px; }
+    button { padding: 8px 18px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; background-color: #334155; color: #cbd5e1; transition: 0.2s; }
+    button.active { background-color: #3b82f6; color: white; }
+    button:hover:not(.active) { background-color: #475569; }
+    main { flex: 1; padding: 15px; }
+    iframe { width: 100%; height: 100%; border: none; border-radius: 8px; background: #1e293b; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>EXA Industrial — Análisis de Datos</h1>
+    <div class="nav-buttons">
+      <button id="btn-1" class="active" onclick="cambiarDashboard(1)">Vista administrativa</button>
+      <button id="btn-2" onclick="cambiarDashboard(2)">Vista operativa – La Laguna</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PEGA AQUÍ EL ENLACE DE VISTA ADMINISTRATIVA -->
+    <iframe id="frame-1" src="https://app.powerbi.com/reportEmbed?reportId=1025d52b-c1a4-4476-a55c-c64f2975b1d0&autoAuth=true&ctid=ee770b9b-8161-42de-adf3-b20a68b8ac7d" allowfullscreen="true"></iframe>
+
+    <!-- PEGA AQUÍ EL ENLACE DE VISTA OPERATIVA - LA LAGUNA -->
+    <iframe id="frame-2" class="hidden" src="https://app.powerbi.com/reportEmbed?reportId=1025d52b-c1a4-4476-a55c-c64f2975b1d0&autoAuth=true&ctid=ee770b9b-8161-42de-adf3-b20a68b8ac7d" allowfullscreen="true"></iframe>
+  </main>
+
+  <script>
+    function cambiarDashboard(num) {
+      document.getElementById('frame-1').classList.toggle('hidden', num !== 1);
+      document.getElementById('frame-2').classList.toggle('hidden', num !== 2);
+      document.getElementById('btn-1').classList.toggle('active', num === 1);
+      document.getElementById('btn-2').classList.toggle('active', num === 2);
+    }
+  </script>
+
+</body>
+</html>
